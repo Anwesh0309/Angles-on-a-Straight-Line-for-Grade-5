@@ -90,7 +90,7 @@ export default function QuizScreen({ worldId, onFinishQuiz, onBackToWorlds }) {
       setQuizFinished(true);
       const finalScore = score;
       const accuracy = (finalScore / questions.length) * 100;
-      const passed = finalScore >= 4 && lives > 0;
+      const passed = finalScore >= 4;
       let stars = 0;
       if (passed) {
         if (accuracy >= 90) stars = 3;
@@ -134,6 +134,52 @@ export default function QuizScreen({ worldId, onFinishQuiz, onBackToWorlds }) {
       boxSizing: 'border-box',
       overflow: 'hidden',
     }}>
+      {/* Back to Worlds Button */}
+      <button
+        type="button"
+        onClick={() => {
+          if (score >= 4) {
+            const accuracy = (score / questions.length) * 100;
+            let stars = 1;
+            if (accuracy >= 90) stars = 3;
+            else if (accuracy >= 70) stars = 2;
+            onFinishQuiz({
+              worldId,
+              score,
+              total: questions.length,
+              accuracy,
+              stars,
+              bestStreak,
+              passed: true,
+              lostAllHearts: false
+            });
+          } else {
+            onBackToWorlds();
+          }
+        }}
+        style={{
+          position: 'absolute',
+          left: '16px',
+          top: '12px',
+          backgroundColor: 'rgba(255, 255, 255, 0.15)',
+          border: '1.5px solid rgba(255, 255, 255, 0.25)',
+          borderRadius: '50px',
+          padding: '6px 16px',
+          color: '#ffffff',
+          fontFamily: "'Fredoka One', Nunito, sans-serif",
+          fontSize: '14px',
+          fontWeight: 900,
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '6px',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+          transition: 'all 0.15s ease',
+        }}
+      >
+        ← Worlds
+      </button>
+
       {/* 1. Top World Pill Badge */}
       <div style={{
         display: 'inline-flex',

@@ -49,7 +49,7 @@ export default function App() {
       const prevWorldRes = prev.worldResults[worldId] || { stars: 0, score: 0, passed: false };
       const maxStars = Math.max(prevWorldRes.stars, stars);
       const maxScore = Math.max(prevWorldRes.score || 0, score);
-      const isPassed = prevWorldRes.passed || Boolean(passed);
+      const isPassed = prevWorldRes.passed || Boolean(passed) || maxScore >= 4;
 
       return {
         ...prev,

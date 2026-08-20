@@ -58,9 +58,9 @@ export default function PracticeWorldSelect({ worldResults = {}, onSelectWorld }
         flexShrink: 0,
       }}>
         {WORLDS.map((world, idx) => {
-          // World 0 is unlocked by default. World N is unlocked if World N-1 was passed (score >= 4 and not lost all hearts).
+          // World 0 is unlocked by default. World N is unlocked if World N-1 was passed (score >= 4).
           const prevRes = worldResults[idx - 1];
-          const isUnlocked = idx === 0 || Boolean(prevRes && prevRes.passed && (prevRes.score >= 4));
+          const isUnlocked = idx === 0 || Boolean(prevRes && (prevRes.passed || (prevRes.score >= 4)));
           const result = worldResults[idx] || { stars: 0, score: 0, accuracy: 0, attempted: false, passed: false };
           const startQ = idx * 10 + 1;
           const endQ = (idx + 1) * 10;
