@@ -137,53 +137,55 @@ export default function App() {
         />
       )}
 
-      {/* Active Phase Display Container (Single-Viewport 100vh frame) */}
-      <main style={{
-        flex: 1,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        overflow: 'hidden',
-        position: 'relative',
-        zIndex: 1,
-      }}>
-        {activePhase === 'wonder' && (
-          <WonderScreen onNext={() => handleNextPhase('wonder', 'story')} />
-        )}
+      {/* Active Phase Display Container - Only mounted when Intro Modal is CLOSED so no background audio triggers */}
+      {!introModalOpen && (
+        <main style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          overflow: 'hidden',
+          position: 'relative',
+          zIndex: 1,
+        }}>
+          {activePhase === 'wonder' && (
+            <WonderScreen onNext={() => handleNextPhase('wonder', 'story')} />
+          )}
 
-        {activePhase === 'story' && (
-          <StoryScreen onNext={() => handleNextPhase('story', 'simulate')} />
-        )}
+          {activePhase === 'story' && (
+            <StoryScreen onNext={() => handleNextPhase('story', 'simulate')} />
+          )}
 
-        {activePhase === 'simulate' && (
-          <SimulateScreen onNext={() => handleNextPhase('simulate', 'practice')} />
-        )}
+          {activePhase === 'simulate' && (
+            <SimulateScreen onNext={() => handleNextPhase('simulate', 'practice')} />
+          )}
 
-        {activePhase === 'practice' && (
-          selectedWorldId === null ? (
-            <PracticeWorldSelect
+          {activePhase === 'practice' && (
+            selectedWorldId === null ? (
+              <PracticeWorldSelect
+                worldResults={sessionState.worldResults}
+                onSelectWorld={(worldId) => setSelectedWorldId(worldId)}
+              />
+            ) : (
+              <QuizScreen
+                worldId={selectedWorldId}
+                onFinishQuiz={handleFinishQuiz}
+                onBackToWorlds={() => setSelectedWorldId(null)}
+              />
+            )
+          )}
+
+          {activePhase === 'reflect' && (
+            <ReflectScreen
+              xp={sessionState.xp}
+              bestStreak={sessionState.bestStreak}
               worldResults={sessionState.worldResults}
-              onSelectWorld={(worldId) => setSelectedWorldId(worldId)}
+              onReset={handleResetSession}
             />
-          ) : (
-            <QuizScreen
-              worldId={selectedWorldId}
-              onFinishQuiz={handleFinishQuiz}
-              onBackToWorlds={() => setSelectedWorldId(null)}
-            />
-          )
-        )}
-
-        {activePhase === 'reflect' && (
-          <ReflectScreen
-            xp={sessionState.xp}
-            bestStreak={sessionState.bestStreak}
-            worldResults={sessionState.worldResults}
-            onReset={handleResetSession}
-          />
-        )}
-      </main>
+          )}
+        </main>
+      )}
     </div>
   );
 }
